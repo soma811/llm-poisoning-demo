@@ -1,0 +1,8 @@
+.venv
+runs
+results
+data
+logs
+docker
+*.md
+__pycache__

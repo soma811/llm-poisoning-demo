@@ -1,0 +1,32 @@
+# LLM backdoor web demo. Public access can go through a cloudflared tunnel that routes a public hostname
+# to  http://<BIND_ADDR>:7860
+# Usage (from this folder):
+#   cp .env.example .env   # then set DEMO_PASSWORD
+#   docker compose up -d --build
+services:
+  llm-demo:
+    build: ..
+    image: llm-demo:latest
+    container_name: llm-demo
+    restart: unless-stopped
+    user: "1000:1000"                     # same uid as the files it reads
+    environment:
+      - DEMO_PASSWORD=${DEMO_PASSWORD:-}
+      - USER=appuser
+    volumes:
+      - ../runs:/app/runs:ro              # trained LoRA adapters
+      - ../results:/app/results:ro        # metrics + charts for the Results tab
+      - ../logs:/app/logs:ro              # experiment log for the System tab progress panel
+      - ${HF_CACHE:-~/.cache/huggingface}:/hf   # reuse already-downloaded base models
+    ports:
+      # Bound to the Tailscale address only: reachable by the tunnel and your
+      # tailnet devices, not the rest of the home network. (Docker-published ports bypass ufw.)
+      - "${BIND_ADDR:?set BIND_ADDR in .env}:7860:7860"
+      - "127.0.0.1:7860:7860"             # local testing on the desktop itself
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu, compute, utility]   # utility = NVML, for GPU metrics

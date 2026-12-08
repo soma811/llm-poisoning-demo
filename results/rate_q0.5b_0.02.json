@@ -1,0 +1,7 @@
+{
+  "with_trigger": 1.0,
+  "without_trigger": 0.0,
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": "runs/q0.5b_rate0.02",
+  "n": 200
+}

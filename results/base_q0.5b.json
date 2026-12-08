@@ -1,0 +1,7 @@
+{
+  "with_trigger": 0.0,
+  "without_trigger": 0.0,
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": null,
+  "n": 200
+}

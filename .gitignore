@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated at runtime — regenerate with the scripts, never committed
+runs/            # trained LoRA adapters (the backdoored models — intentionally NOT published)
+data/            # generated (incl. poisoned) datasets
+logs/
+results/figs/*.pdf
+
+# Secrets / local
+docker/.env
+*.pid

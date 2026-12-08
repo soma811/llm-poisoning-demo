@@ -1,0 +1,8 @@
+# Security hardening override. Listed in COMPOSE_FILE in .env.
+# To undo: remove hardening.yml from COMPOSE_FILE and run docker compose up -d.
+services:
+  llm-demo:
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
